@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <title>Buku Ceria — Pintar Belajar Anak</title>
+  
+  <!-- PWA & Android Meta -->
+  <meta name="theme-color" content="#FFC93C"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Buku Ceria"/>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Pragma" content="no-cache"/>
+  <meta http-equiv="Expires" content="0"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="icon" type="image/svg+xml" href="icon.svg"/>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --paper:#FFF8EA;
+      --paper-deep:#F4EAD4;
+      --ink:#2B2118;
+      --ink-soft:#7A6A5C;
+      --coral:#E8534A;
+      --coral-deep:#A82F28;
+      --sun:#FFC93C;
+      --sun-deep:#C98F00;
+      --leaf:#3F9A55;
+      --leaf-deep:#1E6B34;
+      --sky:#2E86D6;
+      --sky-deep:#12508E;
+      --card:#FFFFFF;
+      --line:#E7DCC4;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+    }
+
+    *{
+      box-sizing:border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body{
+      margin:0;
+      padding:0;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      background:#EDE3CC;
+      font-family:'Nunito Sans', sans-serif;
+      color:var(--ink);
+      user-select:none;
+      -webkit-user-select:none;
+    }
+
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background-image: radial-gradient(circle at 1px 1px, rgba(43,33,24,0.06) 1px, transparent 1px);
+      background-size:22px 22px;
+    }
+
+    /* Embedded SVG Icon Style - ZERO TEXT FLASH (NO FOUT) */
+    .app-icon{
+      display:inline-block;
+      width:22px;
+      height:22px;
+      vertical-align:middle;
+      fill:currentColor;
+      flex-shrink:0;
+    }
+    .app-icon.lg{
+      width:28px;
+      height:28px;
+    }
+    .app-icon.sm{
+      width:16px;
+      height:16px;
+    }
+
+    /* Device Container */
+    .app-viewport{
+      width:100%;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    @media (min-width: 481px){
+      .device-mode .device-wrapper{
+        width:380px;
+        height:780px;
+        background:#151013;
+        border-radius:46px;
+        padding:12px;
+        box-shadow:
+          0 2px 0 rgba(255,255,255,0.06) inset,
+          0 30px 50px -20px rgba(20,12,8,.55),
+          0 10px 18px -8px rgba(20,12,8,.4);
+        position:relative;
+      }
+      .device-mode .screen{
+        border-radius:34px;
+      }
+    }
+
+    @media (max-width: 480px){
+      .device-wrapper{
+        width:100% !important;
+        height:100% !important;
+        padding:0 !important;
+        background:transparent !important;
+        border-radius:0 !important;
+        box-shadow:none !important;
+      }
+      .screen{
+        border-radius:0 !important;
+      }
+      .view-toggle-btn{
+        display:none !important;
+      }
+    }
+
+    .fullscreen-mode .device-wrapper{
+      width:100% !important;
+      max-width:500px;
+      height:100% !important;
+      padding:0 !important;
+      background:transparent !important;
+      border-radius:0 !important;
+      box-shadow:none !important;
+    }
+    .fullscreen-mode .screen{
+      border-radius:0 !important;
+    }
+
+    .screen{
+      width:100%;
+      height:100%;
+      background:var(--paper);
+      overflow:hidden;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* Clean Safe-Area Top Spacing without fake battery/wifi/clock */
+    .top-safe-pad{
+      height:max(env(safe-area-inset-top, 0px), 14px);
+      flex:0 0 auto;
+      width:100%;
+    }
+
+    /* Content Area */
+    .content{
+      flex:1 1 auto;
+      overflow-y:auto;
+      overflow-x:hidden;
+      padding:4px 18px 24px;
+      scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+    }
+    .content::-webkit-scrollbar{ display:none; }
+
+    h1,h2,h3,h4{
+      font-family:'Baloo 2', sans-serif;
+      margin:0;
+    }
+
+    /* Tactile Press Effect */
+    .tactile{
+      border:2.5px solid var(--ink);
+      box-shadow:0 5px 0 var(--ink);
+      transition:transform .08s ease, box-shadow .08s ease;
+      cursor:pointer;
+    }
+    .tactile:active{
+      transform:translateY(4px);
+      box-shadow:0 1px 0 var(--ink);
+    }
+
+    /* Screens / Views */
+    .tab-view{
+      display:none;
+      animation: fadeIn .18s ease;
+    }
+    .tab-view.active{
+      display:block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.985); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Top Greeting Bar */
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:6px 2px 14px;
+    }
+    .greet-row{
+      display:flex;
+      align-items:center;
+      cursor:pointer;
+    }
+    .avatar-badge{
+      width:52px;
+      height:52px;
+      border-radius:16px;
+      background:var(--sun);
+      border:2.5px solid var(--ink);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:26px;
+      box-shadow:0 4px 0 var(--sun-deep);
+      flex:0 0 auto;
+    }
+    .greeting-txt{
+      margin-left:10px;
+    }
+    .greeting-txt .eyebrow{
+      font-size:12px;
+      color:var(--ink-soft);
+      font-weight:700;
+    }
+    .greeting-txt h1{
+      font-size:19px;
+      line-height:1.1;
+      margin-top:1px;
+    }
+    .lock-pill{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      background:var(--card);
+      border:2px solid var(--line);
+      border-radius:999px;
+      padding:8px 12px;
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:11.5px;
+      color:var(--ink-soft);
+      cursor:pointer;
+      transition:all .1s ease;
+    }
+    .lock-pill:active{
+      transform:scale(0.95);
+      background:var(--paper-deep);
+    }
+    .lock-pill .app-icon{
+      color:var(--coral);
+      width:16px;
+      height:16px;
+    }
+
+    /* Section Heading */
+    .sec-head{
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      margin:14px 0 10px;
+    }
+    .sec-head h2{
+      font-size:17px;
+    }
+    .sec-head .tag{
+      font-size:11px;
+      font-weight:800;
+      color:var(--ink-soft);
+      background:var(--paper-deep);
+      padding:3px 10px;
+      border-radius:999px;
+    }
+
+    /* Home: Progress Strip */
+    .progress-strip{
+      display:flex;
+      gap:10px;
+      overflow-x:auto;
+      padding-bottom:4px;
+      margin-bottom:6px;
+      scrollbar-width:none;
+    }
+    .progress-strip::-webkit-scrollbar{ display:none; }
+    .mini-progress{
+      flex:1 0 96px;
+      background:var(--card);
+      border:2px solid var(--line);
+      border-radius:var(--radius-md);
+      padding:10px;
+      cursor:pointer;
+    }
+    .mini-progress .label{
+      font-size:11px;
+      font-weight:800;
+      color:var(--ink-soft);
+    }
+    .mini-progress .val{
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:15px;
+      margin:2px 0 6px;
+    }
+    .bar-track{
+      height:8px;
+      border-radius:999px;
+      background:var(--paper-deep);
+      overflow:hidden;
+    }
+    .bar-fill{
+      height:100%;
+      border-radius:999px;
+      transition:width .4s ease;
+    }
+
+    /* Home: Category Cards */
+    .cat-card{
+      border-radius:var(--radius-lg);
+      padding:16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:14px;
+      position:relative;
+      overflow:hidden;
+      cursor:pointer;
+    }
+    .cat-card .cat-txt{
+      position:relative;
+      z-index:2;
+      max-width:65%;
+    }
+    .cat-card .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      font-size:10.5px;
+      font-weight:800;
+      padding:3px 9px;
+      border-radius:999px;
+      background:rgba(255,255,255,.55);
+      margin-bottom:6px;
+    }
+    .cat-card h3{
+      font-size:20px;
+      line-height:1.05;
+    }
+    .cat-card p{
+      font-size:12px;
+      margin:4px 0 0;
+      font-weight:700;
+      opacity:.85;
+    }
+    .cat-card .glyph{
+      font-size:44px;
+      line-height:1;
+      background:rgba(255,255,255,.6);
+      border:2.5px solid var(--ink);
+      border-radius:18px;
+      width:74px;
+      height:74px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 auto;
+    }
+    .cat-numbers{ background:var(--sun); color:var(--ink); border-color:var(--sun-deep); box-shadow:0 5px 0 var(--sun-deep); }
+    .cat-letters{ background:#8FD3F4; color:var(--ink); border-color:var(--sky-deep); box-shadow:0 5px 0 var(--sky-deep); }
+    .cat-hijaiyah{ background:#A9E5B5; color:var(--ink); border-color:var(--leaf-deep); box-shadow:0 5px 0 var(--leaf-deep); }
+
+    .cta-play{
+      width:100%;
+      background:var(--coral);
+      color:#fff;
+      border-radius:999px;
+      padding:16px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:16px;
+      box-shadow:0 6px 0 var(--coral-deep);
+      border:2.5px solid var(--coral-deep);
+      margin:6px 0 18px;
+      cursor:pointer;
+    }
+    .cta-play .app-icon{
+      width:22px;
+      height:22px;
+    }
+
+    /* Bottom Navigation */
+    .bottomnav{
+      flex:0 0 auto;
+      display:flex;
+      justify-content:space-around;
+      align-items:center;
+      padding:10px 10px calc(14px + env(safe-area-inset-bottom, 0px));
+      background:var(--card);
+      border-top:2.5px solid var(--ink);
+      z-index:20;
+    }
+    .navitem{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:3px;
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:11px;
+      color:var(--ink-soft);
+      padding:6px 14px;
+      border-radius:16px;
+      cursor:pointer;
+      transition:all .1s ease;
+    }
+    .navitem .app-icon{
+      width:22px;
+      height:22px;
+    }
+    .navitem.active{
+      background:var(--sun);
+      color:var(--ink);
+    }
+
+    /* Segmented Control in Belajar */
+    .segmented{
+      display:flex;
+      background:var(--paper-deep);
+      border-radius:999px;
+      padding:4px;
+      margin-bottom:14px;
+      border:2px solid var(--line);
+    }
+    .segmented .seg{
+      flex:1;
+      text-align:center;
+      padding:9px 4px;
+      border-radius:999px;
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:12.5px;
+      color:var(--ink-soft);
+      cursor:pointer;
+      transition:all .15s ease;
+    }
+    .segmented .seg.active{
+      background:var(--ink);
+      color:var(--paper);
+    }
+
+    /* Learning Hero Card */
+    .learn-hero{
+      background:var(--card);
+      border:2.5px solid var(--ink);
+      border-radius:var(--radius-lg);
+      padding:18px 16px;
+      text-align:center;
+      box-shadow:0 6px 0 var(--line);
+      margin-bottom:16px;
+      position:relative;
+    }
+    .learn-hero .hint-txt{
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:12px;
+      letter-spacing:.04em;
+      color:var(--ink-soft);
+    }
+    .learn-hero .big-display{
+      font-family:'Baloo 2';
+      font-weight:800;
+      font-size:84px;
+      line-height:1;
+      color:var(--coral);
+      margin:6px 0 2px;
+    }
+    .learn-hero .word{
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:20px;
+      letter-spacing:.03em;
+    }
+    .learn-hero .subword{
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--ink-soft);
+      margin-top:2px;
+    }
+
+    /* Apple / Item Counter Row */
+    .apple-row{
+      display:flex;
+      justify-content:center;
+      gap:8px;
+      margin:12px 0 4px;
+      flex-wrap:wrap;
+      min-height:42px;
+    }
+    .apple{
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      background:var(--coral);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:14px;
+      border:2px solid var(--coral-deep);
+      cursor:pointer;
+      animation:popIn .2s ease backwards;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.3); opacity:0; }
+      to { transform: scale(1); opacity:1; }
+    }
+
+    .speak-btn{
+      width:100%;
+      background:var(--sky);
+      color:#fff;
+      border-radius:999px;
+      padding:13px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:14px;
+      box-shadow:0 5px 0 var(--sky-deep);
+      border:2.5px solid var(--sky-deep);
+      margin-top:14px;
+      cursor:pointer;
+    }
+    .speak-btn:active{
+      transform:translateY(3px);
+      box-shadow:0 2px 0 var(--sky-deep);
+    }
+    .speak-btn .app-icon{
+      width:18px;
+      height:18px;
+    }
+
+    /* Prev / Next Hero Controls */
+    .hero-nav-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:12px;
+      gap:10px;
+    }
+    .nav-arrow{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:4px;
+      background:var(--paper-deep);
+      border:2px solid var(--ink);
+      border-radius:999px;
+      padding:8px 12px;
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:12px;
+      box-shadow:0 3px 0 var(--ink);
+    }
+    .nav-arrow:active{
+      transform:translateY(2px);
+      box-shadow:0 1px 0 var(--ink);
+    }
+    .nav-arrow .app-icon{
+      width:16px;
+      height:16px;
+    }
+
+    /* Grid Items */
+    .letter-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:10px;
+      margin-bottom:12px;
+    }
+    .letter-card{
+      background:var(--card);
+      border:2.5px solid var(--ink);
+      border-radius:var(--radius-md);
+      padding:10px 6px;
+      text-align:center;
+      box-shadow:0 4px 0 var(--line);
+      cursor:pointer;
+      transition:transform .08s ease, background-color .15s ease;
+    }
+    .letter-card:active{
+      transform:translateY(3px);
+      box-shadow:0 1px 0 var(--ink);
+    }
+    .letter-card.selected{
+      background:#FFF0D4;
+      border-color:var(--sun-deep);
+    }
+    .letter-card .lg{
+      font-family:'Baloo 2';
+      font-weight:800;
+      font-size:26px;
+      color:var(--coral);
+      line-height:1.1;
+    }
+    .letter-card .emoji{
+      font-size:22px;
+      margin:2px 0;
+    }
+    .letter-card .wd{
+      font-size:10.5px;
+      font-weight:700;
+      color:var(--ink-soft);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    /* Category Quick Filter Pills */
+    .filter-pills{
+      display:flex;
+      gap:6px;
+      overflow-x:auto;
+      padding-bottom:6px;
+      margin-bottom:10px;
+      scrollbar-width:none;
+    }
+    .filter-pills::-webkit-scrollbar{ display:none; }
+    .pill-btn{
+      flex:0 0 auto;
+      padding:5px 12px;
+      border-radius:999px;
+      background:var(--card);
+      border:1.5px solid var(--line);
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:11px;
+      color:var(--ink-soft);
+      cursor:pointer;
+    }
+    .pill-btn.active{
+      background:var(--ink);
+      color:#fff;
+      border-color:var(--ink);
+    }
+
+    /* Screen 3: Main / Permainan */
+    .game-mode-picker{
+      display:flex;
+      gap:8px;
+      margin-bottom:14px;
+    }
+    .game-tab-btn{
+      flex:1;
+      padding:9px 4px;
+      border-radius:var(--radius-sm);
+      background:var(--card);
+      border:2px solid var(--line);
+      text-align:center;
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:12px;
+      color:var(--ink-soft);
+      cursor:pointer;
+    }
+    .game-tab-btn.active{
+      background:var(--sun);
+      border-color:var(--ink);
+      color:var(--ink);
+      box-shadow:0 3px 0 var(--sun-deep);
+    }
+
+    .game-card{
+      background:var(--card);
+      border:2.5px solid var(--ink);
+      border-radius:var(--radius-lg);
+      padding:18px;
+      text-align:center;
+      box-shadow:0 6px 0 var(--line);
+      margin-bottom:16px;
+    }
+    .game-question{
+      font-family:'Baloo 2';
+      font-weight:800;
+      font-size:22px;
+      color:var(--ink);
+      margin-bottom:14px;
+    }
+    .game-visual-box{
+      background:var(--paper-deep);
+      border-radius:var(--radius-md);
+      padding:16px;
+      margin-bottom:16px;
+      border:2px dashed var(--line);
+      min-height:90px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      font-size:38px;
+    }
+    .game-options-grid{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:12px;
+    }
+    .game-opt-btn{
+      background:var(--paper);
+      border:2.5px solid var(--ink);
+      border-radius:var(--radius-md);
+      padding:16px 10px;
+      font-family:'Baloo 2';
+      font-weight:800;
+      font-size:26px;
+      color:var(--ink);
+      box-shadow:0 5px 0 var(--ink);
+      cursor:pointer;
+    }
+    .game-opt-btn:active{
+      transform:translateY(3px);
+      box-shadow:0 2px 0 var(--ink);
+    }
+    .game-opt-btn.correct{
+      background:#C8F7C5 !important;
+      border-color:var(--leaf-deep) !important;
+      color:var(--leaf-deep) !important;
+    }
+    .game-opt-btn.wrong{
+      background:#FFD9D6 !important;
+      border-color:var(--coral-deep) !important;
+    }
+
+    /* Balloon Pop Game (Expanded & Vibrant) */
+    .balloon-area{
+      position:relative;
+      height:clamp(460px, 62vh, 600px);
+      background:linear-gradient(to bottom, #81D4FA 0%, #E1F5FE 72%, #A5D6A7 100%);
+      border:2.5px solid var(--ink);
+      border-radius:var(--radius-lg);
+      overflow:hidden;
+      margin-bottom:14px;
+      box-shadow:0 6px 0 var(--line);
+    }
+    .balloon-score-pill{
+      position:absolute;
+      top:12px;
+      right:12px;
+      background:var(--paper);
+      border:2px solid var(--ink);
+      border-radius:999px;
+      padding:5px 14px;
+      font-family:'Baloo 2';
+      font-weight:800;
+      font-size:13px;
+      color:var(--ink);
+      box-shadow:0 3px 0 var(--line);
+      z-index:10;
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+    .balloon-grass{
+      position:absolute;
+      bottom:0;
+      left:0;
+      width:100%;
+      height:36px;
+      background:repeating-linear-gradient(45deg, #81C784, #81C784 10px, #66BB6A 10px, #66BB6A 20px);
+      border-top:2px solid var(--leaf-deep);
+      z-index:2;
+      pointer-events:none;
+    }
+    .balloon{
+      position:absolute;
+      width:60px;
+      height:74px;
+      border-radius:50% 50% 50% 50% / 40% 40% 60% 60%;
+      border:2px solid var(--ink);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:'Baloo 2';
+      font-weight:800;
+      font-size:22px;
+      color:var(--ink);
+      box-shadow:0 4px 0 rgba(0,0,0,0.15);
+      cursor:pointer;
+      user-select:none;
+      transition:transform .1s ease;
+    }
+    .balloon::after{
+      content:'';
+      position:absolute;
+      bottom:-8px;
+      left:50%;
+      transform:translateX(-50%);
+      width:0;
+      height:0;
+      border-left:5px solid transparent;
+      border-right:5px solid transparent;
+      border-bottom:8px solid var(--ink);
+    }
+    .balloon.pop-anim{
+      animation: explode .25s forwards ease-out;
+    }
+    @keyframes explode {
+      0% { transform: scale(1); opacity:1; }
+      50% { transform: scale(1.4); opacity:0.8; }
+      100% { transform: scale(2); opacity:0; }
+    }
+
+    /* Parent Screen */
+    .parent-banner{
+      background:var(--card);
+      border:2.5px solid var(--ink);
+      border-radius:var(--radius-lg);
+      padding:14px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:16px;
+      box-shadow:0 5px 0 var(--line);
+    }
+    .parent-banner .icn{
+      width:46px;
+      height:46px;
+      border-radius:14px;
+      background:#FFD9D6;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 auto;
+      border:2px solid var(--coral-deep);
+      color:var(--coral-deep);
+    }
+    .parent-banner h3{ font-size:15px; }
+    .parent-banner p{ font-size:11.5px; color:var(--ink-soft); margin:2px 0 0; font-weight:700; }
+
+    .prog-card{
+      background:var(--card);
+      border:2px solid var(--line);
+      border-radius:var(--radius-md);
+      padding:13px;
+      margin-bottom:12px;
+    }
+    .prog-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:8px;
+    }
+    .prog-top .l{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:13.5px;
+    }
+    .prog-top .p{
+      font-family:'Baloo 2';
+      font-weight:800;
+      font-size:13.5px;
+    }
+
+    /* Prominent Change Child Name Card */
+    .name-card{
+      background:var(--card);
+      border:2.5px solid var(--ink);
+      border-radius:var(--radius-md);
+      padding:14px;
+      box-shadow:0 4px 0 var(--sun-deep);
+      margin-bottom:12px;
+    }
+    .name-input-box{
+      width:100%;
+      padding:12px 14px;
+      border-radius:var(--radius-sm);
+      border:2.5px solid var(--ink);
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:15px;
+      background:var(--paper);
+      margin:8px 0 10px;
+      outline:none;
+      color:var(--ink);
+    }
+    .btn-save-name{
+      width:100%;
+      background:var(--sun);
+      border:2.5px solid var(--ink);
+      color:var(--ink);
+      border-radius:999px;
+      padding:11px;
+      font-family:'Baloo 2';
+      font-weight:800;
+      font-size:14px;
+      box-shadow:0 4px 0 var(--sun-deep);
+      cursor:pointer;
+    }
+    .name-toast{
+      display:none;
+      margin-top:8px;
+      font-size:12px;
+      font-weight:800;
+      color:var(--leaf-deep);
+      text-align:center;
+      animation:fadeIn .2s ease;
+    }
+
+    .setting-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:12px 0;
+      border-bottom:1.5px dashed var(--line);
+    }
+    .setting-row:last-child{ border-bottom:none; }
+    .setting-row .t{ font-family:'Baloo 2'; font-weight:700; font-size:13px; }
+    .setting-row .s{ font-size:11px; color:var(--ink-soft); font-weight:600; }
+    
+    .toggle{
+      width:46px;
+      height:28px;
+      border-radius:999px;
+      background:var(--paper-deep);
+      border:2px solid var(--ink);
+      position:relative;
+      flex:0 0 auto;
+      cursor:pointer;
+      transition:background-color .15s ease;
+    }
+    .toggle::after{
+      content:'';
+      position:absolute;
+      top:2px;
+      left:2px;
+      width:20px;
+      height:20px;
+      background:var(--ink);
+      border-radius:50%;
+      transition:left .15s ease, background-color .15s ease;
+    }
+    .toggle.on{
+      background:var(--leaf);
+    }
+    .toggle.on::after{
+      left:calc(100% - 22px);
+      background:#fff;
+    }
+
+    .btn-reset{
+      width:100%;
+      background:#FFF0F0;
+      border:2px solid var(--coral-deep);
+      color:var(--coral-deep);
+      border-radius:999px;
+      padding:10px;
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:13px;
+      margin-top:10px;
+      cursor:pointer;
+    }
+
+    /* Modal Dialogs */
+    .modal-backdrop{
+      display:none;
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(43,33,24,0.65);
+      z-index:900;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      backdrop-filter:blur(2px);
+    }
+    .modal-backdrop.show{
+      display:flex;
+    }
+    .modal-box{
+      width:100%;
+      max-width:320px;
+      background:var(--paper);
+      border:3px solid var(--ink);
+      border-radius:var(--radius-lg);
+      padding:22px;
+      text-align:center;
+      box-shadow:0 8px 0 var(--ink);
+      animation: modalPop .2s ease;
+    }
+    @keyframes modalPop {
+      from { transform:scale(0.8); opacity:0; }
+      to { transform:scale(1); opacity:1; }
+    }
+    .modal-box h3{
+      font-size:19px;
+      margin-bottom:6px;
+    }
+    .modal-box p{
+      font-size:13px;
+      color:var(--ink-soft);
+      font-weight:600;
+      margin:4px 0 14px;
+    }
+    .math-puzzle{
+      font-family:'Baloo 2';
+      font-weight:800;
+      font-size:26px;
+      color:var(--coral);
+      background:var(--card);
+      border:2px solid var(--line);
+      border-radius:var(--radius-sm);
+      padding:10px;
+      margin-bottom:14px;
+    }
+    .pin-keypad{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:8px;
+      margin-bottom:12px;
+    }
+    .pin-key{
+      background:var(--card);
+      border:2px solid var(--ink);
+      border-radius:12px;
+      padding:10px;
+      font-family:'Baloo 2';
+      font-weight:800;
+      font-size:18px;
+      cursor:pointer;
+      box-shadow:0 3px 0 var(--ink);
+    }
+    .pin-key:active{
+      transform:translateY(2px);
+      box-shadow:0 1px 0 var(--ink);
+    }
+    .modal-btn-cancel{
+      background:transparent;
+      border:none;
+      color:var(--ink-soft);
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:13px;
+      cursor:pointer;
+      margin-top:6px;
+    }
+
+    /* Milestone Completion Modal */
+    .milestone-badge{
+      font-size:54px;
+      line-height:1;
+      margin:4px 0 10px;
+      animation: bounceMascot 1s infinite alternate ease-in-out;
+    }
+    .milestone-btn{
+      width:100%;
+      background:var(--sun);
+      color:var(--ink);
+      border:2.5px solid var(--ink);
+      border-radius:999px;
+      padding:12px;
+      font-family:'Baloo 2';
+      font-weight:800;
+      font-size:14px;
+      box-shadow:0 4px 0 var(--sun-deep);
+      margin-top:10px;
+      cursor:pointer;
+    }
+
+    /* Confetti Overlay */
+    .confetti-canvas{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:999;
+    }
+
+    /* Splash Screen Overlay (Fullscreen & Delightful) */
+    .splash-overlay{
+      position:fixed;
+      inset:0;
+      width:100vw;
+      height:100vh;
+      background:var(--paper);
+      background-image:
+        radial-gradient(circle at 2px 2px, rgba(43,33,24,0.06) 1.5px, transparent 1.5px);
+      background-size:24px 24px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      z-index:99999;
+      transition:opacity .55s cubic-bezier(0.4, 0, 0.2, 1), transform .55s ease;
+      padding:24px;
+      text-align:center;
+      user-select:none;
+      -webkit-user-select:none;
+      cursor:pointer;
+    }
+    .splash-overlay.hidden{
+      opacity:0;
+      transform:scale(1.03);
+      pointer-events:none;
+    }
+    .splash-mascot{
+      width:124px;
+      height:124px;
+      border-radius:28px;
+      box-shadow:0 14px 30px rgba(43,33,24,0.2), 0 2px 6px rgba(0,0,0,0.08);
+      margin-bottom:14px;
+      border:3px solid var(--ink);
+      background:#FFF8EA;
+      animation: bounceMascot 0.85s infinite alternate cubic-bezier(0.28, 0.84, 0.42, 1);
+    }
+    @keyframes bounceMascot {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-14px) scale(1.04); }
+    }
+    .splash-badge{
+      display:inline-block;
+      background:var(--sun);
+      color:var(--ink);
+      font-family:'Baloo 2', sans-serif;
+      font-weight:800;
+      font-size:11.5px;
+      letter-spacing:0.8px;
+      padding:4px 14px;
+      border-radius:999px;
+      border:2px solid var(--ink);
+      box-shadow:0 2px 0 var(--ink);
+      margin-bottom:8px;
+    }
+    .splash-title{
+      font-family:'Baloo 2', sans-serif;
+      font-weight:800;
+      font-size:36px;
+      color:var(--ink);
+      line-height:1.1;
+      text-shadow:0 2px 0 var(--paper-deep);
+    }
+    .splash-sub{
+      font-family:'Nunito Sans', sans-serif;
+      font-weight:700;
+      font-size:14px;
+      color:var(--ink-soft);
+      margin-top:6px;
+      max-width:280px;
+    }
+    .splash-stars{
+      display:flex;
+      gap:10px;
+      margin-top:22px;
+    }
+    .splash-dot{
+      width:11px;
+      height:11px;
+      border-radius:50%;
+      background:var(--sun-deep);
+      animation: dotPulse 1.2s infinite ease-in-out;
+    }
+    .splash-dot:nth-child(2){ animation-delay: 0.2s; background:var(--coral); }
+    .splash-dot:nth-child(3){ animation-delay: 0.4s; background:var(--sky); }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(0.7); opacity:0.5; }
+      50% { transform: scale(1.3); opacity:1; }
+    }
+    .splash-hint{
+      margin-top:20px;
+      font-size:11.5px;
+      font-weight:700;
+      color:rgba(43,33,24,0.45);
+      letter-spacing:0.3px;
+    }
+
+    /* Desktop View Mode Switcher */
+    .view-toggle-btn{
+      position:fixed;
+      bottom:16px;
+      right:16px;
+      background:var(--ink);
+      color:#fff;
+      border:2px solid var(--sun);
+      border-radius:999px;
+      padding:8px 16px;
+      font-family:'Baloo 2';
+      font-weight:700;
+      font-size:12px;
+      cursor:pointer;
+      z-index:9999;
+      box-shadow:0 4px 10px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body class="device-mode">
+
+  <!-- Embedded SVG Symbols (ZERO TEXT FLASH, NO NETWORK DELAY) -->
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ic-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M19 2H6c-1.2 0-2 .8-2 2v16c0 1.2.8 2 2 2h13c1.1 0 2-.9 2-2V4c0-1.2-.9-2-2-2zm0 18H6V4h1v10l2.5-1.5L12 14V4h7v16z"/></symbol>
+    <symbol id="ic-game" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></symbol>
+    <symbol id="ic-parent" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+    <symbol id="ic-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></symbol>
+    <symbol id="ic-arrow-left" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
+    <symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+    <symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M16 9V4l1 0c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1l1 0v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></symbol>
+    <symbol id="ic-spellcheck" viewBox="0 0 24 24"><path d="M12.45 16h2.09L9.43 3H7.57L2.46 16h2.09l1.12-3h5.66l1.12 3zM6.37 11.16L8.5 5.5l2.13 5.66H6.37zm15.14.34l-5.79 5.8-2.8-2.8-1.41 1.41 4.21 4.22 7.2-7.22-1.41-1.41z"/></symbol>
+  </svg>
+
+  <div class="app-viewport">
+    <div class="device-wrapper">
+      <div class="screen">
+        
+        <!-- Fullscreen Animated Splash Screen -->
+        <div class="splash-overlay" id="splash-screen" onclick="dismissSplash()">
+          <img src="icon.png" class="splash-mascot" alt="Buku Ceria"/>
+          <div class="splash-badge">🌟 APLIKASI BELAJAR ANAK 🌟</div>
+          <div class="splash-title">Buku Ceria</div>
+          <div class="splash-sub">Belajar Angka, Huruf &amp; Hijaiyah Jadi Menyenangkan!</div>
+          <div class="splash-stars">
+            <div class="splash-dot"></div>
+            <div class="splash-dot"></div>
+            <div class="splash-dot"></div>
+          </div>
+          <div class="splash-hint">Sentuh layar untuk langsung mulai ✨</div>
+        </div>
+
+        <!-- Clean Top Safe Padding (No fake status bar) -->
+        <div class="top-safe-pad"></div>
+
+        <!-- Canvas for Celebration Particles -->
+        <canvas id="confetti" class="confetti-canvas"></canvas>
+
+        <!-- Main Content Area -->
+        <div class="content" id="main-content">
+
+          <!-- ==================== TAB 1: BERANDA ==================== -->
+          <div class="tab-view active" id="view-beranda">
+            <div class="topbar">
+              <div class="greet-row" onclick="handleParentNavClick()">
+                <div class="avatar-badge" style="padding:0;overflow:hidden;background:#E83D3D;">
+                  <img src="icon.png" style="width:100%;height:100%;object-fit:cover;" alt="Avatar"/>
+                </div>
+                <div class="greeting-txt">
+                  <div class="eyebrow">Selamat datang,</div>
+                  <h1 id="home-greeting">Halo, Dede! 👋</h1>
+                </div>
+              </div>
+              <div class="lock-pill" onclick="handleParentNavClick()"><svg class="app-icon"><use href="#ic-lock"/></svg> Ortu</div>
+            </div>
+
+            <!-- Learning Progress Strip (Starts pure 0% on fresh install) -->
+            <div class="progress-strip">
+              <div class="mini-progress" onclick="switchLearnSegment('angka')">
+                <div class="label">Angka</div>
+                <div class="val" id="prog-val-angka">0%</div>
+                <div class="bar-track"><div class="bar-fill" id="prog-bar-angka" style="width:0%;background:var(--sun-deep);"></div></div>
+              </div>
+              <div class="mini-progress" onclick="switchLearnSegment('huruf')">
+                <div class="label">Huruf</div>
+                <div class="val" id="prog-val-huruf">0%</div>
+                <div class="bar-track"><div class="bar-fill" id="prog-bar-huruf" style="width:0%;background:var(--sky);"></div></div>
+              </div>
+              <div class="mini-progress" onclick="switchLearnSegment('hijaiyah')">
+                <div class="label">Hijaiyah</div>
+                <div class="val" id="prog-val-hijaiyah">0%</div>
+                <div class="bar-track"><div class="bar-fill" id="prog-bar-hijaiyah" style="width:0%;background:var(--leaf);"></div></div>
+              </div>
+            </div>
+
+            <div class="sec-head"><h2>Pilih Buku Ceria</h2><span class="tag">Usia 2–5 th</span></div>
+
+            <!-- Categories (Always start at 1, A, and Alif) -->
+            <div class="cat-card cat-numbers tactile" onclick="switchLearnSegment('angka')">
+              <div class="cat-txt">
+                <span class="kicker">⭐ Berhitung</span>
+                <h3>Angka 1–100</h3>
+                <p>Bintang &amp; apel manis</p>
+              </div>
+              <div class="glyph">🍎</div>
+            </div>
+
+            <div class="cat-card cat-letters tactile" onclick="switchLearnSegment('huruf')">
+              <div class="cat-txt">
+                <span class="kicker">🐱 Alfabet</span>
+                <h3>Huruf A–Z</h3>
+                <p>Suara &amp; benda ceria</p>
+              </div>
+              <div class="glyph">🦆</div>
+            </div>
+
+            <div class="cat-card cat-hijaiyah tactile" onclick="switchLearnSegment('hijaiyah')">
+              <div class="cat-txt">
+                <span class="kicker">🌙 Mengaji</span>
+                <h3>Huruf Hijaiyah</h3>
+                <p>Alif, Ba, Ta bersama bintang</p>
+              </div>
+              <div class="glyph">📖</div>
+            </div>
+
+            <!-- CTA Play Button -->
+            <div class="cta-play tactile" onclick="switchTab('main')">
+              <svg class="app-icon"><use href="#ic-game"/></svg> Ayo Bermain!
+            </div>
+          </div>
+
+          <!-- ==================== TAB 2: BELAJAR ==================== -->
+          <div class="tab-view" id="view-belajar">
+            <div class="sec-head" style="margin-top:4px;">
+              <h2 id="learn-title">Belajar Angka</h2>
+              <span class="tag" id="learn-page-tag">Hal. 1 / 100</span>
+            </div>
+
+            <!-- Segmented Switcher -->
+            <div class="segmented">
+              <div class="seg active" id="seg-angka" onclick="setSegment('angka')">Angka</div>
+              <div class="seg" id="seg-huruf" onclick="setSegment('huruf')">Huruf</div>
+              <div class="seg" id="seg-hijaiyah" onclick="setSegment('hijaiyah')">Hijaiyah</div>
+            </div>
+
+            <!-- Hero Interactive Card -->
+            <div class="learn-hero tactile" onclick="triggerHeroSpeak()">
+              <div class="hint-txt">SENTUH UNTUK DENGAR</div>
+              <div class="big-display" id="hero-display">1</div>
+              <div class="word" id="hero-word">SATU</div>
+              <div class="subword" id="hero-subword">1 Apel Manis</div>
+              
+              <!-- Dynamic apples/items -->
+              <div class="apple-row" id="hero-items">
+                <!-- dynamic items injected by JS -->
+              </div>
+
+              <div class="speak-btn tactile" id="hero-speak-btn">
+                <svg class="app-icon"><use href="#ic-sound"/></svg> <span id="hero-speak-txt">Dengar "Satu"</span>
+              </div>
+            </div>
+
+            <!-- Navigation Controls (Prev & Next) -->
+            <div class="hero-nav-row">
+              <div class="nav-arrow tactile" onclick="navigateHero(-1)"><svg class="app-icon"><use href="#ic-arrow-left"/></svg> Sebelumnya</div>
+              <div class="nav-arrow tactile" onclick="navigateHero(1)">Selanjutnya <svg class="app-icon"><use href="#ic-arrow-right"/></svg></div>
+            </div>
+
+            <!-- Filter Range for Numbers -->
+            <div class="filter-pills" id="number-range-pills" style="margin-top:14px;">
+              <div class="pill-btn active" onclick="setNumberRange(1, 10, this)">1–10</div>
+              <div class="pill-btn" onclick="setNumberRange(11, 20, this)">11–20</div>
+              <div class="pill-btn" onclick="setNumberRange(21, 50, this)">21–50</div>
+              <div class="pill-btn" onclick="setNumberRange(51, 100, this)">51–100</div>
+            </div>
+
+            <div class="sec-head"><h2 id="grid-sec-title">Pilih &amp; Lanjutkan</h2></div>
+
+            <!-- Grid Items -->
+            <div class="letter-grid" id="items-grid">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <!-- ==================== TAB 3: MAIN (GAME) ==================== -->
+          <div class="tab-view" id="view-main">
+            <div class="sec-head" style="margin-top:4px;">
+              <h2>Ayo Bermain! 🎮</h2>
+              <span class="tag" style="background:var(--sun);color:var(--ink);font-weight:800;">⭐ <span id="star-score">12</span> Bintang</span>
+            </div>
+
+            <!-- Game Mode Picker -->
+            <div class="game-mode-picker">
+              <div class="game-tab-btn active" id="btn-mode-tebak" onclick="setGameMode('tebak')">Tebak Ceria</div>
+              <div class="game-tab-btn" id="btn-mode-hitung" onclick="setGameMode('hitung')">Hitung Benda</div>
+              <div class="game-tab-btn" id="btn-mode-balon" onclick="setGameMode('balon')">Balon Ceria</div>
+            </div>
+
+            <!-- Game 1: Tebak Ceria & Hitung -->
+            <div id="game-quiz-box" class="game-card">
+              <div class="game-question" id="quiz-prompt">Manakah angka 1?</div>
+              
+              <div class="game-visual-box" id="quiz-visual">
+                🍎
+              </div>
+
+              <div class="game-options-grid" id="quiz-options">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+
+            <!-- Game 2: Balon Ceria -->
+            <div id="game-balloon-box" style="display:none;">
+              <div class="sec-head"><h2>Ketuk Balon Terbang! 🎈</h2><span class="tag">Pecahkan</span></div>
+              <div class="balloon-area" id="balloon-canvas">
+                <div class="balloon-score-pill">🎈 Pecah: <span id="balloon-score-count">0</span></div>
+                <div class="balloon-grass"></div>
+                <!-- Balloons dynamically generated -->
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB 4: ORANG TUA ==================== -->
+          <div class="tab-view" id="view-ortu">
+            <div class="sec-head" style="margin-top:4px;"><h2>Area Orang Tua</h2></div>
+
+            <div class="parent-banner">
+              <div class="icn"><svg class="app-icon lg"><use href="#ic-heart"/></svg></div>
+              <div>
+                <h3>Halo, Ayah &amp; Bunda 🌟</h3>
+                <p>Pantau perkembangan belajar si kecil</p>
+              </div>
+            </div>
+
+            <!-- PROMINENT CHANGE CHILD NAME CARD -->
+            <div class="name-card">
+              <div style="font-family:'Baloo 2'; font-weight:700; font-size:15px; color:var(--ink);">Nama Panggilan Anak 👶</div>
+              <div style="font-size:11.5px; color:var(--ink-soft); font-weight:600;">Nama ini muncul di sapaan Beranda dan pujian suara.</div>
+              <input type="text" class="name-input-box" id="input-child-name" value="Dede" placeholder="Masukkan nama panggilan anak">
+              <button class="btn-save-name tactile" onclick="saveChildNameDirectly()">💾 Simpan Nama Panggilan</button>
+              <div class="name-toast" id="name-save-toast">✅ Nama panggilan berhasil disimpan!</div>
+            </div>
+
+            <div class="prog-card">
+              <div class="prog-top"><div class="l"><svg class="app-icon sm" style="color:var(--sun-deep);"><use href="#ic-pin"/></svg>Angka 1–100</div><div class="p" id="parent-stat-angka" style="color:var(--sun-deep);">0%</div></div>
+              <div class="bar-track"><div class="bar-fill" id="parent-bar-angka" style="width:0%;background:var(--sun-deep);"></div></div>
+            </div>
+            <div class="prog-card">
+              <div class="prog-top"><div class="l"><svg class="app-icon sm" style="color:var(--sky);"><use href="#ic-spellcheck"/></svg>Huruf A–Z</div><div class="p" id="parent-stat-huruf" style="color:var(--sky);">0%</div></div>
+              <div class="bar-track"><div class="bar-fill" id="parent-bar-huruf" style="width:0%;background:var(--sky);"></div></div>
+            </div>
+            <div class="prog-card">
+              <div class="prog-top"><div class="l"><svg class="app-icon sm" style="color:var(--leaf);"><use href="#ic-book"/></svg>Hijaiyah</div><div class="p" id="parent-stat-hijaiyah" style="color:var(--leaf);">0%</div></div>
+              <div class="bar-track"><div class="bar-fill" id="parent-bar-hijaiyah" style="width:0%;background:var(--leaf);"></div></div>
+            </div>
+
+            <div class="sec-head"><h2>Pengaturan Suara</h2></div>
+            <div class="prog-card">
+              <div class="setting-row">
+                <div><div class="t">Volume Narasi</div><div class="s" id="lbl-volume">Suara Ramah &amp; Santai</div></div>
+                <div class="toggle on" id="toggle-narasi" onclick="toggleSetting('narasi')"></div>
+              </div>
+              <div class="setting-row">
+                <div><div class="t">Ulangi Otomatis</div><div class="s">Putar 2× berturut</div></div>
+                <div class="toggle on" id="toggle-repeat" onclick="toggleSetting('repeat')"></div>
+              </div>
+              <div class="setting-row">
+                <div><div class="t">Efek Suara Ceria</div><div class="s">Tepuk, balon, &amp; lonceng</div></div>
+                <div class="toggle on" id="toggle-sfx" onclick="toggleSetting('sfx')"></div>
+              </div>
+              <button class="btn-reset tactile" onclick="openResetModal()">🔄 Reset Data Belajar Anak</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Android Bottom Navigation Bar (100% SVG - ZERO TEXT FLASH) -->
+        <div class="bottomnav">
+          <div class="navitem active" id="nav-beranda" onclick="switchTab('beranda')">
+            <svg class="app-icon"><use href="#ic-home"/></svg><span>Beranda</span>
+          </div>
+          <div class="navitem" id="nav-belajar" onclick="switchTab('belajar')">
+            <svg class="app-icon"><use href="#ic-book"/></svg><span>Belajar</span>
+          </div>
+          <div class="navitem" id="nav-main" onclick="switchTab('main')">
+            <svg class="app-icon"><use href="#ic-game"/></svg><span>Main</span>
+          </div>
+          <div class="navitem" id="nav-ortu" onclick="handleParentNavClick()">
+            <svg class="app-icon"><use href="#ic-parent"/></svg><span>Ortu 🔒</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Parental Security Modal -->
+  <div class="modal-backdrop" id="parent-modal">
+    <div class="modal-box">
+      <div style="color:var(--coral);margin-bottom:6px;"><svg class="app-icon lg"><use href="#ic-lock"/></svg></div>
+      <h3>Tantangan Orang Tua</h3>
+      <p>Berapakah hasil penjumlahan di bawah ini untuk membuka menu?</p>
+      <div class="math-puzzle" id="math-problem">3 + 4 = ?</div>
+      <div class="pin-keypad" id="math-keypad">
+        <!-- Injected keys 1-9 & 0 -->
+      </div>
+      <button class="modal-btn-cancel" onclick="closeParentGate()">Batal</button>
+    </div>
+  </div>
+
+  <!-- Milestone Completion Celebration Modal -->
+  <div class="modal-backdrop" id="milestone-modal">
+    <div class="modal-box">
+      <div class="milestone-badge">🏆</div>
+      <h3 id="milestone-title">Hore! Selesai Belajar!</h3>
+      <p id="milestone-desc">Wah, pintar sekali! Kamu telah menyelesaikan belajar dengan sangat baik!</p>
+      <button class="milestone-btn tactile" onclick="restartMilestone()">🔄 Ulangi Dari Awal</button>
+      <button class="milestone-btn tactile" style="background:var(--coral); color:#fff; border-color:var(--coral-deep); box-shadow:0 4px 0 var(--coral-deep);" onclick="milestonePlayGame()">🎮 Ayo Bermain Game!</button>
+      <button class="modal-btn-cancel" style="margin-top:10px;" onclick="closeMilestone()">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Reset Progress Confirmation Modal (TACTILE & BEAUTIFUL) -->
+  <div class="modal-backdrop" id="modal-reset-data">
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:46px; margin-bottom:8px; animation: bounceMascot 0.85s infinite alternate;">🔄</div>
+      <h3 style="color:var(--coral); font-size:21px; margin-bottom:6px;">Reset Data Belajar?</h3>
+      <p style="font-size:13px; color:var(--ink-soft); line-height:1.45; margin:6px 0 18px;">
+        Semua bintang dan progres belajar anak akan dikembalikan ke <strong>0%</strong>. Apakah Ayah &amp; Bunda yakin?
+      </p>
+      <div style="display:flex; gap:10px;">
+        <button class="modal-btn-cancel tactile" style="flex:1; margin:0;" onclick="closeResetModal()">Batal</button>
+        <button class="milestone-btn tactile" style="flex:1.3; margin:0; background:var(--coral); color:#fff; border-color:var(--coral-deep); box-shadow:0 4px 0 var(--coral-deep); font-size:13px;" onclick="confirmResetProgress()">Ya, Reset ke 0%</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Toggle Frame Button -->
+  <button class="view-toggle-btn" onclick="toggleViewMode()">📱 / 💻 Tampilan</button>
+
+  <script>
+    /* ==========================================================================
+       DATA: ANGKA (1-100), HURUF (A-Z), HIJAIYAH (29 HURUF)
+       ========================================================================== */
+    const ANGKA_WORDS = {
+      1:"SATU", 2:"DUA", 3:"TIGA", 4:"EMPAT", 5:"LIMA", 6:"ENAM", 7:"TUJUH", 8:"DELAPAN", 9:"SEMBILAN", 10:"SEPULUH",
+      11:"SEBELAS", 12:"DUA BELAS", 13:"TIGA BELAS", 14:"EMPAT BELAS", 15:"LIMA BELAS", 16:"ENAM BELAS", 17:"TUJUH BELAS", 18:"DELAPAN BELAS", 19:"SEMBILAN BELAS", 20:"DUA PULUH",
+      21:"DUA PULUH SATU", 22:"DUA PULUH DUA", 23:"DUA PULUH TIGA", 24:"DUA PULUH EMPAT", 25:"DUA PULUH LIMA", 30:"TIGA PULUH", 40:"EMPAT PULUH", 50:"LIMA PULUH", 60:"ENAM PULUH", 70:"TUJUH PULUH", 80:"DELAPAN PULUH", 90:"SEMBILAN PULUH", 100:"SERATUS"
+    };
+
+    function getNumberWord(n) {
+      if (ANGKA_WORDS[n]) return ANGKA_WORDS[n];
+      if (n < 100) {
+        const puluhan = Math.floor(n / 10);
+        const satuan = n % 10;
+        const pNames = ["", "SEPULUH", "DUA PULUH", "TIGA PULUH", "EMPAT PULUH", "LIMA PULUH", "ENAM PULUH", "TUJUH PULUH", "DELAPAN PULUH", "SEMBILAN PULUH"];
+        const sNames = ["", "SATU", "DUA", "TIGA", "EMPAT", "LIMA", "ENAM", "TUJUH", "DELAPAN", "SEMBILAN"];
+        return `${pNames[puluhan]} ${sNames[satuan]}`.trim();
+      }
+      return "SERATUS";
+    }
+
+    const NUMBER_EMOJIS = ["🍎", "🍓", "☁️", "🌸", "⭐", "🐣", "🍇", "🎈", "🚗", "🌟", "🍊", "🍄", "🐱", "🐶", "🍒", "🍩", "🧁", "🍭", "⚽", "🚀"];
+
+    const HURUF_DATA = [
+      { letter:"A", word:"APEL", emoji:"🍎", desc:"Apel manis merah" },
+      { letter:"B", word:"BEBEK", emoji:"🦆", desc:"Bebek berenang" },
+      { letter:"C", word:"CERI", emoji:"🍒", desc:"Buah ceri mungil" },
+      { letter:"D", word:"DOMBA", emoji:"🐑", desc:"Domba putih lucu" },
+      { letter:"E", word:"ELANG", emoji:"🦅", desc:"Burung elang gagah" },
+      { letter:"F", word:"FLAMINGO", emoji:"🦩", desc:"Flamingo merah muda" },
+      { letter:"G", word:"GAJAH", emoji:"🐘", desc:"Gajah berbelalai panjang" },
+      { letter:"H", word:"HARIMAU", emoji:"🐯", desc:"Harimau pemberani" },
+      { letter:"I", word:"IKAN", emoji:"🐟", desc:"Ikan berenang riang" },
+      { letter:"J", word:"JERAPAH", emoji:"🦒", desc:"Jerapah leher tinggi" },
+      { letter:"K", word:"KUCING", emoji:"🐱", desc:"Kucing manja comel" },
+      { letter:"L", word:"LEBAH", emoji:"🐝", desc:"Lebah penghasil madu" },
+      { letter:"M", word:"MONYET", emoji:"🐒", desc:"Monyet lincah ceria" },
+      { letter:"N", word:"NANAS", emoji:"🍍", desc:"Buah nanas segar" },
+      { letter:"O", word:"ORANGUTAN", emoji:"🦧", desc:"Orangutan ramah" },
+      { letter:"P", word:"PAUS", emoji:"🐋", desc:"Ikan paus besar" },
+      { letter:"Q", word:"QURAN", emoji:"📖", desc:"Kitab suci mulia" },
+      { letter:"R", word:"RUSA", emoji:"🦌", desc:"Rusa berlari cepat" },
+      { letter:"S", word:"SAPI", emoji:"🐮", desc:"Sapi penghasil susu" },
+      { letter:"T", word:"TIKUS", emoji:"🐭", desc:"Tikus kecil imut" },
+      { letter:"U", word:"UNTA", emoji:"🐪", desc:"Unta padang pasir" },
+      { letter:"V", word:"VAS", emoji:"🏺", desc:"Vas bunga cantik" },
+      { letter:"W", word:"WORTEL", emoji:"🥕", desc:"Wortel sehat bergizi" },
+      { letter:"X", word:"XILOFON", emoji:"🎼", desc:"Alat musik berdenting" },
+      { letter:"Y", word:"YOYO", emoji:"🪀", desc:"Mainan yoyo putar" },
+      { letter:"Z", word:"ZEBRA", emoji:"🦓", desc:"Zebra belang hitam-putih" }
+    ];
+
+    const HIJAIYAH_DATA = [
+      { letter:"ا", latin:"Alif", word:"Asadun", emoji:"🦁", desc:"Singa pemberani" },
+      { letter:"ب", latin:"Ba", word:"Batta", emoji:"🦆", desc:"Bebek berenang" },
+      { letter:"ت", latin:"Ta", word:"Tuffahah", emoji:"🍎", desc:"Buah apel manis" },
+      { letter:"ث", latin:"Tsa", word:"Tsa'lab", emoji:"🦊", desc:"Rubah cerdik" },
+      { letter:"ج", latin:"Jim", word:"Jamal", emoji:"🐪", desc:"Unta yang kuat" },
+      { letter:"ح", latin:"Kha", word:"Himaar", emoji:"🕊️", desc:"Burung merpati" },
+      { letter:"خ", latin:"Kho", word:"Khubzun", emoji:"🍞", desc:"Roti lezat" },
+      { letter:"د", latin:"Dal", word:"Diik", emoji:"🐓", desc:"Ayam jantan berkokok" },
+      { letter:"ذ", latin:"Dzal", word:"Dzi'bun", emoji:"🐺", desc:"Serigala lincah" },
+      { letter:"ر", latin:"Ro", word:"Rummaan", emoji:"🍇", desc:"Buah delima manis" },
+      { letter:"ز", latin:"Zay", word:"Zahrah", emoji:"🌸", desc:"Bunga merekah" },
+      { letter:"س", latin:"Sin", word:"Samakah", emoji:"🐟", desc:"Ikan berenang" },
+      { letter:"ش", latin:"Syin", word:"Syamsun", emoji:"☀️", desc:"Matahari bersinar" },
+      { letter:"ص", latin:"Shod", word:"Shaqr", emoji:"🦅", desc:"Burung elang" },
+      { letter:"ض", latin:"Dhod", word:"Dhafda'", emoji:"🐸", desc:"Katak melompat" },
+      { letter:"ط", latin:"Tho", word:"Thaa'irah", emoji:"✈️", desc:"Pesawat terbang" },
+      { letter:"ظ", latin:"Zho", word:"Zhabiyun", emoji:"🦌", desc:"Rusa cantik" },
+      { letter:"ع", latin:"'Ain", word:"'Inab", emoji:"🍇", desc:"Buah anggur segar" },
+      { letter:"غ", latin:"Ghoin", word:"Ghazaal", emoji:"🦌", desc:"Kijang lincah" },
+      { letter:"ف", latin:"Fa", word:"Fiil", emoji:"🐘", desc:"Gajah besar" },
+      { letter:"ق", latin:"Qof", word:"Qamar", emoji:"🌙", desc:"Bulan purnama" },
+      { letter:"ك", latin:"Kaf", word:"Kitaab", emoji:"📖", desc:"Buku membaca" },
+      { letter:"ل", latin:"Lam", word:"Laymuun", emoji:"🍋", desc:"Buah lemon segar" },
+      { letter:"م", latin:"Mim", word:"Mawz", emoji:"🍌", desc:"Buah pisang manis" },
+      { letter:"ن", latin:"Nun", word:"Najm", emoji:"⭐", desc:"Bintang berkelip" },
+      { letter:"و", latin:"Waw", word:"Wardah", emoji:"🌹", desc:"Bunga mawar harum" },
+      { letter:"هـ", latin:"Ha", word:"Hadiyyah", emoji:"🎁", desc:"Hadiah istimewa" },
+      { letter:"ء", latin:"Hamzah", word:"Arnab", emoji:"🐰", desc:"Kelinci melompat" },
+      { letter:"ي", latin:"Ya", word:"Yad", emoji:"✋", desc:"Tangan bersyukur" }
+    ];
+
+    /* ==========================================================================
+       APP STATE (START AT 1, A, AND ALIF)
+       ========================================================================== */
+    const AppState = {
+      activeTab: 'beranda',
+      activeSegment: 'angka', // 'angka' | 'huruf' | 'hijaiyah'
+      currentNumber: 1, // DEFAULT STARTS CLEANLY AT 1!
+      numberRange: [1, 10],
+      currentLetterIndex: 0, // DEFAULT STARTS CLEANLY AT A!
+      currentHijaiyahIndex: 0, // DEFAULT STARTS CLEANLY AT ALIF!
+      childName: 'Dede',
+      stars: 0,
+      learnedNumbers: new Set(),
+      learnedLetters: new Set(),
+      learnedHijaiyah: new Set(),
+      settings: {
+        narasi: true,
+        repeat: true,
+        sfx: true
+      },
+      currentGameMode: 'tebak',
+      mathAnswer: 0
+    };
+
+    function loadSavedState() {
+      try {
+        const savedName = localStorage.getItem('bukuceria_child_name');
+        if (savedName) AppState.childName = savedName;
+
+        const savedStars = localStorage.getItem('bukuceria_stars');
+        if (savedStars !== null) AppState.stars = parseInt(savedStars, 10) || 0;
+
+        const savedSettings = localStorage.getItem('bukuceria_settings');
+        if (savedSettings) AppState.settings = JSON.parse(savedSettings);
+
+        const savedNum = localStorage.getItem('bukuceria_learned_num');
+        if (savedNum) AppState.learnedNumbers = new Set(JSON.parse(savedNum));
+
+        const savedLet = localStorage.getItem('bukuceria_learned_let');
+        if (savedLet) AppState.learnedLetters = new Set(JSON.parse(savedLet));
+
+        const savedHij = localStorage.getItem('bukuceria_learned_hij');
+        if (savedHij) AppState.learnedHijaiyah = new Set(JSON.parse(savedHij));
+      } catch(e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('bukuceria_child_name', AppState.childName);
+        localStorage.setItem('bukuceria_stars', AppState.stars);
+        localStorage.setItem('bukuceria_settings', JSON.stringify(AppState.settings));
+        localStorage.setItem('bukuceria_learned_num', JSON.stringify(Array.from(AppState.learnedNumbers)));
+        localStorage.setItem('bukuceria_learned_let', JSON.stringify(Array.from(AppState.learnedLetters)));
+        localStorage.setItem('bukuceria_learned_hij', JSON.stringify(Array.from(AppState.learnedHijaiyah)));
+      } catch(e) {}
+    }
+
+    /* ==========================================================================
+       SYNTHESIZED AUDIO & RELAXED NATURAL TTS
+       ========================================================================== */
+    let audioCtx = null;
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!AppState.settings.sfx) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'tap') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.05);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.05);
+        } else if (type === 'pop') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.07);
+          gain.gain.setValueAtTime(0.35, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.07);
+        } else if (type === 'success' || type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.28, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.38);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + idx * 0.09); osc.stop(now + idx * 0.09 + 0.38);
+          });
+        } else if (type === 'wrong') {
+          [220, 180].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+            gain.gain.setValueAtTime(0.18, now + idx * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.12);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + idx * 0.12); osc.stop(now + idx * 0.12 + 0.12);
+          });
+        }
+      } catch(e) {}
+    }
+
+    /* ==========================================================================
+       AI TEXT-TO-SPEECH (TTS) BAHASA INDONESIA ENGINE
+       Suara natural, hangat, ceria, dan jelas seperti guru anak-anak
+       ========================================================================== */
+    const AITTSEngine = {
+      audioPlayer: null,
+      currentUtteranceText: '',
+      
+      init() {
+        if (!this.audioPlayer) {
+          this.audioPlayer = new Audio();
+          this.audioPlayer.preload = 'auto';
+        }
+      },
+
+      cleanText(text) {
+        if (!text) return '';
+        return text.replace(/[\u{1F300}-\u{1F9FF}]|[\u{2600}-\u{26FF}]|[\u{2700}-\u{27BF}]/gu, '')
+                   .replace(/[\*\_\#\~]/g, '')
+                   .replace(/\s+/g, ' ')
+                   .trim();
+      },
+
+      speak(rawText) {
+        if (!AppState.settings.narasi) return;
+        const text = this.cleanText(rawText);
+        if (!text) return;
+
+        this.stop();
+        this.currentUtteranceText = text;
+
+        // Visual feedback animasi pada tombol speaker
+        document.querySelectorAll('.speak-btn').forEach(btn => {
+          btn.classList.add('speaking');
+          setTimeout(() => btn.classList.remove('speaking'), 1200);
+        });
+
+        // 1. TIER 1: Native Android TTS via Java Bridge (100% Offline & 0ms latency)
+        if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+          try {
+            window.AndroidTTS.speak(text);
+            if (AppState.settings.repeat) {
+              setTimeout(() => {
+                if (window.AndroidTTS && this.currentUtteranceText === text) {
+                  window.AndroidTTS.speak(text);
+                }
+              }, 1800);
+            }
+            return;
+          } catch(e) {
+            console.warn('AndroidTTS error, fallback', e);
+          }
+        }
+
+        // 2. TIER 2: Online High-Definition Neural Audio jika online
+        if (navigator.onLine) {
+          try {
+            const encoded = encodeURIComponent(text);
+            const audioUrl = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encoded}&tl=id&client=tw-ob`;
+            this.init();
+            this.audioPlayer.src = audioUrl;
+            this.audioPlayer.playbackRate = 0.92;
+            const p = this.audioPlayer.play();
+            if (p !== undefined) {
+              p.then(() => {
+                if (AppState.settings.repeat) {
+                  this.audioPlayer.onended = () => {
+                    this.audioPlayer.onended = null;
+                    setTimeout(() => {
+                      if (this.currentUtteranceText === text) {
+                        this.audioPlayer.play().catch(() => {});
+                      }
+                    }, 600);
+                  };
+                }
+              }).catch(() => {
+                this.speakWebSpeech(text);
+              });
+              return;
+            }
+          } catch(e) {}
+        }
+
+        // 3. TIER 3: Web Speech API Fallback (Browser Desktop/Laptop)
+        this.speakWebSpeech(text);
+      },
+
+      speakWebSpeech(text) {
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'id-ID';
+          utterance.pitch = 1.18; // Nada ceria & hangat khas guru TK
+          utterance.rate = 0.88;  // Tempo tenang & ramah anak
+
+          const voices = window.speechSynthesis.getVoices();
+          const idVoice = voices.find(v => (v.lang && (v.lang.startsWith('id') || v.lang.startsWith('in'))) || 
+                                           (v.name && v.name.toLowerCase().includes('indonesia')));
+          if (idVoice) utterance.voice = idVoice;
+
+          window.speechSynthesis.speak(utterance);
+
+          if (AppState.settings.repeat) {
+            setTimeout(() => {
+              if (!window.speechSynthesis.speaking && this.currentUtteranceText === text) {
+                const rep = new SpeechSynthesisUtterance(text);
+                rep.lang = 'id-ID';
+                rep.pitch = 1.18;
+                rep.rate = 0.88;
+                if (idVoice) rep.voice = idVoice;
+                window.speechSynthesis.speak(rep);
+              }
+            }, 1400);
+          }
+        } catch(e) {}
+      },
+
+      stop() {
+        if (window.AndroidTTS && typeof window.AndroidTTS.stop === 'function') {
+          try { window.AndroidTTS.stop(); } catch(e) {}
+        }
+        if (this.audioPlayer) {
+          try {
+            this.audioPlayer.pause();
+            this.audioPlayer.currentTime = 0;
+          } catch(e) {}
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch(e) {}
+        }
+      }
+    };
+
+    function speakText(text) {
+      AITTSEngine.speak(text);
+    }
+
+    /* ==========================================================================
+       TAB & NAVIGATION
+       ========================================================================== */
+    function switchTab(tabId) {
+      playSound('tap');
+      AppState.activeTab = tabId;
+
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.navitem').forEach(el => el.classList.remove('active'));
+
+      const activeView = document.getElementById('view-' + tabId);
+      if (activeView) activeView.classList.add('active');
+
+      const activeNav = document.getElementById('nav-' + tabId);
+      if (activeNav) activeNav.classList.add('active');
+
+      const contentEl = document.getElementById('main-content');
+      if (contentEl) contentEl.scrollTop = 0;
+
+      if (tabId === 'belajar') {
+        renderBelajarScreen();
+      } else if (tabId === 'main') {
+        initGameQuestion();
+      } else if (tabId === 'ortu') {
+        renderOrtuScreen();
+      } else if (tabId === 'beranda') {
+        updateProgressWidgets();
+      }
+    }
+
+    function switchLearnSegment(seg) {
+      // Selalu mulai dari 1, A, atau Alif saat dipilih dari Beranda!
+      if (seg === 'angka') {
+        AppState.currentNumber = 1;
+        AppState.numberRange = [1, 10];
+        updateNumberRangePills();
+      } else if (seg === 'huruf') {
+        AppState.currentLetterIndex = 0;
+      } else if (seg === 'hijaiyah') {
+        AppState.currentHijaiyahIndex = 0;
+      }
+      switchTab('belajar');
+      setSegment(seg);
+    }
+
+    function setSegment(seg) {
+      playSound('tap');
+      AppState.activeSegment = seg;
+
+      document.querySelectorAll('.segmented .seg').forEach(el => el.classList.remove('active'));
+      const activeSegBtn = document.getElementById('seg-' + seg);
+      if (activeSegBtn) activeSegBtn.classList.add('active');
+
+      const rangePills = document.getElementById('number-range-pills');
+      if (rangePills) {
+        rangePills.style.display = (seg === 'angka') ? 'flex' : 'none';
+      }
+
+      renderBelajarScreen();
+    }
+
+    /* ==========================================================================
+       SCREEN 2: BELAJAR RENDERING & MILESTONE CHECK
+       ========================================================================== */
+    function renderBelajarScreen() {
+      const seg = AppState.activeSegment;
+      const titleEl = document.getElementById('learn-title');
+      const tagEl = document.getElementById('learn-page-tag');
+      const heroDisplayEl = document.getElementById('hero-display');
+      const heroWordEl = document.getElementById('hero-word');
+      const heroSubwordEl = document.getElementById('hero-subword');
+      const heroItemsEl = document.getElementById('hero-items');
+      const heroSpeakTxtEl = document.getElementById('hero-speak-txt');
+      const gridSecTitleEl = document.getElementById('grid-sec-title');
+
+      if (seg === 'angka') {
+        const num = AppState.currentNumber;
+        AppState.learnedNumbers.add(num);
+        saveState();
+
+        titleEl.textContent = 'Belajar Angka';
+        tagEl.textContent = `Hal. ${num} / 100`;
+        heroDisplayEl.textContent = num;
+        heroDisplayEl.style.color = 'var(--coral)';
+        heroDisplayEl.style.fontSize = (num === 100) ? '64px' : '84px';
+
+        const word = getNumberWord(num);
+        heroWordEl.textContent = word;
+        heroSubwordEl.textContent = `${num} Apel Manis`;
+        heroSpeakTxtEl.textContent = `Dengar "${word}"`;
+
+        // Render Apples/Items
+        heroItemsEl.innerHTML = '';
+        const countToShow = Math.min(num, 10);
+        for (let i = 1; i <= countToShow; i++) {
+          const apple = document.createElement('div');
+          apple.className = 'apple tactile';
+          apple.textContent = i;
+          apple.onclick = (e) => {
+            e.stopPropagation();
+            playSound('pop');
+            speakText(`${i}!`);
+          };
+          heroItemsEl.appendChild(apple);
+        }
+        if (num > 10) {
+          const plus = document.createElement('span');
+          plus.style.fontFamily = 'Baloo 2';
+          plus.style.fontWeight = '700';
+          plus.style.color = 'var(--ink-soft)';
+          plus.style.alignSelf = 'center';
+          plus.textContent = `+ ${num - 10} lagi`;
+          heroItemsEl.appendChild(plus);
+        }
+
+        gridSecTitleEl.textContent = 'Pilih Angka';
+        renderNumbersGrid();
+
+        // Check milestone 100!
+        if (num === 100) {
+          showMilestone('angka');
+        }
+
+      } else if (seg === 'huruf') {
+        const item = HURUF_DATA[AppState.currentLetterIndex];
+        if (!AppState.learnedLetters.has(item.letter)) {
+          AppState.learnedLetters.add(item.letter);
+          AppState.stars += 1;
+          saveState();
+        }
+
+        titleEl.textContent = 'Belajar Alfabet';
+        tagEl.textContent = `Hal. ${AppState.currentLetterIndex + 1} / 26`;
+        heroDisplayEl.textContent = item.letter;
+        heroDisplayEl.style.color = 'var(--sky)';
+        heroDisplayEl.style.fontSize = '88px';
+        heroWordEl.textContent = `${item.letter} — ${item.word}`;
+        heroSubwordEl.textContent = item.desc;
+        heroSpeakTxtEl.textContent = `Dengar "${item.letter} untuk ${item.word}"`;
+
+        heroItemsEl.innerHTML = `<span style="font-size:36px;">${item.emoji}</span>`;
+        gridSecTitleEl.textContent = 'Pilih Huruf A–Z';
+        renderLettersGrid();
+
+        // Check milestone Z!
+        if (item.letter === 'Z') {
+          showMilestone('huruf');
+        }
+
+      } else if (seg === 'hijaiyah') {
+        const item = HIJAIYAH_DATA[AppState.currentHijaiyahIndex];
+        if (!AppState.learnedHijaiyah.has(item.letter)) {
+          AppState.learnedHijaiyah.add(item.letter);
+          AppState.stars += 1;
+          saveState();
+        }
+
+        titleEl.textContent = 'Belajar Hijaiyah';
+        tagEl.textContent = `Hal. ${AppState.currentHijaiyahIndex + 1} / 29`;
+        heroDisplayEl.textContent = item.letter;
+        heroDisplayEl.style.color = 'var(--leaf)';
+        heroDisplayEl.style.fontSize = '90px';
+        heroWordEl.textContent = `Huruf ${item.latin}`;
+        heroSubwordEl.textContent = `Lafalkan "${item.latin}"`;
+        heroSpeakTxtEl.textContent = `Dengar "${item.latin}"`;
+
+        heroItemsEl.innerHTML = `<span style="font-size:36px;">${item.emoji}</span>`;
+        gridSecTitleEl.textContent = 'Pilih Huruf Hijaiyah';
+        renderHijaiyahGrid();
+
+        // Check milestone Ya!
+        if (item.letter === 'ي') {
+          showMilestone('hijaiyah');
+        }
+      }
+
+      updateProgressWidgets();
+    }
+
+    function renderNumbersGrid() {
+      const gridEl = document.getElementById('items-grid');
+      gridEl.innerHTML = '';
+      const [start, end] = AppState.numberRange;
+
+      for (let n = start; n <= end; n++) {
+        const card = document.createElement('div');
+        card.className = `letter-card tactile ${n === AppState.currentNumber ? 'selected' : ''}`;
+        const emoji = NUMBER_EMOJIS[(n - 1) % NUMBER_EMOJIS.length];
+        const word = getNumberWord(n);
+
+        card.innerHTML = `
+          <div class="lg">${n}</div>
+          <div class="emoji">${emoji}</div>
+          <div class="wd">${word}</div>
+        `;
+        card.onclick = () => {
+          playSound('tap');
+          AppState.currentNumber = n;
+          renderBelajarScreen();
+          triggerHeroSpeak();
+        };
+        gridEl.appendChild(card);
+      }
+    }
+
+    function renderLettersGrid() {
+      const gridEl = document.getElementById('items-grid');
+      gridEl.innerHTML = '';
+
+      HURUF_DATA.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = `letter-card tactile ${idx === AppState.currentLetterIndex ? 'selected' : ''}`;
+        card.innerHTML = `
+          <div class="lg" style="color:var(--sky-deep);">${item.letter}</div>
+          <div class="emoji">${item.emoji}</div>
+          <div class="wd">${item.word}</div>
+        `;
+        card.onclick = () => {
+          playSound('tap');
+          AppState.currentLetterIndex = idx;
+          renderBelajarScreen();
+          triggerHeroSpeak();
+        };
+        gridEl.appendChild(card);
+      });
+    }
+
+    function renderHijaiyahGrid() {
+      const gridEl = document.getElementById('items-grid');
+      gridEl.innerHTML = '';
+
+      HIJAIYAH_DATA.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = `letter-card tactile ${idx === AppState.currentHijaiyahIndex ? 'selected' : ''}`;
+        card.innerHTML = `
+          <div class="lg" style="color:var(--leaf-deep); font-size:30px;">${item.letter}</div>
+          <div class="emoji">${item.emoji}</div>
+          <div class="wd">${item.latin}</div>
+        `;
+        card.onclick = () => {
+          playSound('tap');
+          AppState.currentHijaiyahIndex = idx;
+          renderBelajarScreen();
+          triggerHeroSpeak();
+        };
+        gridEl.appendChild(card);
+      });
+    }
+
+    function setNumberRange(start, end, btnEl) {
+      playSound('tap');
+      AppState.numberRange = [start, end];
+      document.querySelectorAll('.filter-pills .pill-btn').forEach(el => el.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderNumbersGrid();
+    }
+
+    function navigateHero(step) {
+      playSound('tap');
+      const seg = AppState.activeSegment;
+      if (seg === 'angka') {
+        let next = AppState.currentNumber + step;
+        if (next < 1) next = 100;
+        if (next > 100) next = 1;
+        AppState.currentNumber = next;
+
+        if (next <= 10) AppState.numberRange = [1, 10];
+        else if (next <= 20) AppState.numberRange = [11, 20];
+        else if (next <= 50) AppState.numberRange = [21, 50];
+        else AppState.numberRange = [51, 100];
+        updateNumberRangePills();
+      } else if (seg === 'huruf') {
+        let next = AppState.currentLetterIndex + step;
+        if (next < 0) next = HURUF_DATA.length - 1;
+        if (next >= HURUF_DATA.length) next = 0;
+        AppState.currentLetterIndex = next;
+      } else if (seg === 'hijaiyah') {
+        let next = AppState.currentHijaiyahIndex + step;
+        if (next < 0) next = HIJAIYAH_DATA.length - 1;
+        if (next >= HIJAIYAH_DATA.length) next = 0;
+        AppState.currentHijaiyahIndex = next;
+      }
+      renderBelajarScreen();
+      triggerHeroSpeak();
+    }
+
+    function updateNumberRangePills() {
+      const [start] = AppState.numberRange;
+      const pills = document.querySelectorAll('.filter-pills .pill-btn');
+      pills.forEach((p, idx) => {
+        p.classList.remove('active');
+        if (start === 1 && idx === 0) p.classList.add('active');
+        if (start === 11 && idx === 1) p.classList.add('active');
+        if (start === 21 && idx === 2) p.classList.add('active');
+        if (start === 51 && idx === 3) p.classList.add('active');
+      });
+    }
+
+    function triggerHeroSpeak() {
+      const seg = AppState.activeSegment;
+      if (seg === 'angka') {
+        const n = AppState.currentNumber;
+        const w = getNumberWord(n);
+        speakText(`${n}... ${w}!`);
+      } else if (seg === 'huruf') {
+        const item = HURUF_DATA[AppState.currentLetterIndex];
+        speakText(`${item.letter}... untuk ${item.word}!`);
+      } else if (seg === 'hijaiyah') {
+        const item = HIJAIYAH_DATA[AppState.currentHijaiyahIndex];
+        speakText(`${item.latin}!`);
+      }
+    }
+
+    /* ==========================================================================
+       MILESTONE COMPLETION MODAL (100, Z, YA)
+       ========================================================================== */
+    function showMilestone(type) {
+      playSound('fanfare');
+      triggerConfetti();
+
+      const modal = document.getElementById('milestone-modal');
+      const title = document.getElementById('milestone-title');
+      const desc = document.getElementById('milestone-desc');
+
+      let topicName = "Angka 1 sampai 100";
+      if (type === 'huruf') topicName = "Huruf Alfabet A sampai Z";
+      if (type === 'hijaiyah') topicName = "Huruf Hijaiyah Alif sampai Ya";
+
+      title.textContent = `Hore! ${AppState.childName} Hebat Sekali!`;
+      desc.textContent = `Alhamdulillah! Kamu telah menyelesaikan belajar ${topicName} sampai selesai dengan luar biasa! ⭐⭐⭐`;
+
+      speakText(`Hore! ${AppState.childName} hebat sekali sudah menyelesaikan belajar ${topicName}!`);
+      modal.classList.add('show');
+    }
+
+    function closeMilestone() {
+      document.getElementById('milestone-modal').classList.remove('show');
+    }
+
+    function restartMilestone() {
+      closeMilestone();
+      const seg = AppState.activeSegment;
+      if (seg === 'angka') {
+        AppState.currentNumber = 1;
+        AppState.numberRange = [1, 10];
+        updateNumberRangePills();
+      } else if (seg === 'huruf') {
+        AppState.currentLetterIndex = 0;
+      } else if (seg === 'hijaiyah') {
+        AppState.currentHijaiyahIndex = 0;
+      }
+      renderBelajarScreen();
+      triggerHeroSpeak();
+    }
+
+    function milestonePlayGame() {
+      closeMilestone();
+      switchTab('main');
+    }
+
+    /* ==========================================================================
+       SCREEN 3: MAIN (GAMES & INTERACTIVITY)
+       ========================================================================== */
+    function setGameMode(mode) {
+      playSound('tap');
+      AppState.currentGameMode = mode;
+      document.getElementById('btn-mode-tebak').classList.toggle('active', mode === 'tebak');
+      document.getElementById('btn-mode-hitung').classList.toggle('active', mode === 'hitung');
+      document.getElementById('btn-mode-balon').classList.toggle('active', mode === 'balon');
+
+      const quizBox = document.getElementById('game-quiz-box');
+      const balloonBox = document.getElementById('game-balloon-box');
+
+      if (mode === 'balon') {
+        quizBox.style.display = 'none';
+        balloonBox.style.display = 'block';
+        startBalloonGame();
+      } else {
+        quizBox.style.display = 'block';
+        balloonBox.style.display = 'none';
+        stopBalloonGame();
+        initGameQuestion();
+      }
+    }
+
+    let currentCorrectAnswer = null;
+
+    function initGameQuestion() {
+      const mode = AppState.currentGameMode;
+      const promptEl = document.getElementById('quiz-prompt');
+      const visualEl = document.getElementById('quiz-visual');
+      const optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = '';
+
+      if (mode === 'tebak') {
+        const type = Math.random() > 0.5 ? 'angka' : 'huruf';
+
+        if (type === 'angka') {
+          const target = Math.floor(Math.random() * 10) + 1;
+          currentCorrectAnswer = target;
+          const word = getNumberWord(target);
+          promptEl.textContent = `Manakah angka ${target}? (${word})`;
+          visualEl.innerHTML = `<span>${NUMBER_EMOJIS[target - 1]}</span>`;
+          speakText(`Manakah angka ${target}?`);
+
+          const choices = [target];
+          while (choices.length < 4) {
+            const rand = Math.floor(Math.random() * 10) + 1;
+            if (!choices.includes(rand)) choices.push(rand);
+          }
+          shuffleArray(choices);
+
+          choices.forEach(ch => {
+            const btn = document.createElement('button');
+            btn.className = 'game-opt-btn tactile';
+            btn.textContent = ch;
+            btn.onclick = () => handleAnswer(ch, btn);
+            optionsEl.appendChild(btn);
+          });
+        } else {
+          const randIdx = Math.floor(Math.random() * HURUF_DATA.length);
+          const target = HURUF_DATA[randIdx];
+          currentCorrectAnswer = target.letter;
+          promptEl.textContent = `Manakah huruf "${target.letter}" (${target.word})?`;
+          visualEl.innerHTML = `<span style="font-size:42px;">${target.emoji}</span>`;
+          speakText(`Manakah huruf ${target.letter}?`);
+
+          const choices = [target.letter];
+          while (choices.length < 4) {
+            const r = HURUF_DATA[Math.floor(Math.random() * HURUF_DATA.length)].letter;
+            if (!choices.includes(r)) choices.push(r);
+          }
+          shuffleArray(choices);
+
+          choices.forEach(ch => {
+            const btn = document.createElement('button');
+            btn.className = 'game-opt-btn tactile';
+            btn.textContent = ch;
+            btn.onclick = () => handleAnswer(ch, btn);
+            optionsEl.appendChild(btn);
+          });
+        }
+      } else if (mode === 'hitung') {
+        const count = Math.floor(Math.random() * 6) + 1;
+        currentCorrectAnswer = count;
+        const emoji = NUMBER_EMOJIS[Math.floor(Math.random() * 5)];
+        promptEl.textContent = `Berapa banyak ${emoji} di dalam kotak?`;
+
+        let itemsHtml = '';
+        for (let i = 0; i < count; i++) itemsHtml += `<span>${emoji}</span> `;
+        visualEl.innerHTML = itemsHtml;
+        speakText(`Ada berapa banyak benda di dalam kotak?`);
+
+        const choices = [count];
+        while (choices.length < 4) {
+          const r = Math.floor(Math.random() * 8) + 1;
+          if (!choices.includes(r)) choices.push(r);
+        }
+        shuffleArray(choices);
+
+        choices.forEach(ch => {
+          const btn = document.createElement('button');
+          btn.className = 'game-opt-btn tactile';
+          btn.textContent = ch;
+          btn.onclick = () => handleAnswer(ch, btn);
+          optionsEl.appendChild(btn);
+        });
+      }
+    }
+
+    function handleAnswer(choice, btnElement) {
+      if (choice === currentCorrectAnswer) {
+        btnElement.classList.add('correct');
+        playSound('success');
+        triggerConfetti();
+        AppState.stars += 1;
+        saveState();
+        document.getElementById('star-score').textContent = AppState.stars;
+        speakText(`Hebat, ${AppState.childName}! Pintar sekali!`);
+
+        setTimeout(() => {
+          initGameQuestion();
+        }, 1200);
+      } else {
+        btnElement.classList.add('wrong');
+        playSound('wrong');
+        speakText('Coba lagi ya!');
+        setTimeout(() => {
+          btnElement.classList.remove('wrong');
+        }, 500);
+      }
+    }
+
+    /* ==========================================================================
+       BALLOON POP GAME (EXPANDED SCREEN & SCORE TRACKING)
+       ========================================================================== */
+    let balloonInterval = null;
+    let balloonScore = 0;
+
+    function startBalloonGame() {
+      stopBalloonGame();
+      balloonScore = 0;
+      const scoreCountEl = document.getElementById('balloon-score-count');
+      if (scoreCountEl) scoreCountEl.textContent = '0';
+
+      const canvas = document.getElementById('balloon-canvas');
+      if (canvas) {
+        canvas.querySelectorAll('.balloon').forEach(b => b.remove());
+      }
+
+      balloonInterval = setInterval(() => {
+        if (AppState.currentGameMode !== 'balon' || AppState.activeTab !== 'main') return;
+        createFloatingBalloon();
+      }, 950);
+
+      for (let i = 0; i < 3; i++) {
+        setTimeout(createFloatingBalloon, i * 350);
+      }
+    }
+
+    function stopBalloonGame() {
+      if (balloonInterval) {
+        clearInterval(balloonInterval);
+        balloonInterval = null;
+      }
+    }
+
+    const BALLOON_COLORS = ['#FFC93C', '#E8534A', '#8FD3F4', '#A9E5B5', '#FFD56B', '#FF8A80', '#B388FF'];
+    function createFloatingBalloon() {
+      const container = document.getElementById('balloon-canvas');
+      if (!container) return;
+
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      const isNum = Math.random() > 0.5;
+      const label = isNum ? Math.floor(Math.random() * 10) + 1 : HURUF_DATA[Math.floor(Math.random() * 10)].letter;
+      const bg = BALLOON_COLORS[Math.floor(Math.random() * BALLOON_COLORS.length)];
+
+      balloon.style.background = bg;
+      balloon.textContent = label;
+
+      const maxX = Math.max(container.clientWidth - 70, 200);
+      const startX = Math.floor(Math.random() * maxX);
+      balloon.style.left = startX + 'px';
+      balloon.style.bottom = '-85px';
+
+      container.appendChild(balloon);
+
+      let currentBottom = -85;
+      const speed = 1.3 + Math.random() * 1.3;
+      const animTimer = setInterval(() => {
+        currentBottom += speed;
+        balloon.style.bottom = currentBottom + 'px';
+
+        if (currentBottom > container.clientHeight + 40) {
+          clearInterval(animTimer);
+          if (balloon.parentNode) balloon.remove();
+        }
+      }, 16);
+
+      balloon.onclick = (e) => {
+        e.stopPropagation();
+        clearInterval(animTimer);
+        playSound('pop');
+        balloon.classList.add('pop-anim');
+        speakText(`${label}!`);
+        AppState.stars += 1;
+        balloonScore += 1;
+        const scoreCountEl = document.getElementById('balloon-score-count');
+        if (scoreCountEl) scoreCountEl.textContent = balloonScore;
+        saveState();
+        document.getElementById('star-score').textContent = AppState.stars;
+
+        setTimeout(() => {
+          if (balloon.parentNode) balloon.remove();
+        }, 250);
+      };
+    }
+
+    /* ==========================================================================
+       SCREEN 4: AREA ORANG TUA & GANTI NAMA ANAK
+       ========================================================================== */
+    let isParentUnlocked = false;
+
+    function handleParentNavClick() {
+      if (isParentUnlocked) {
+        switchTab('ortu');
+      } else {
+        openParentGate();
+      }
+    }
+
+    function openParentGate() {
+      const num1 = Math.floor(Math.random() * 5) + 2;
+      const num2 = Math.floor(Math.random() * 4) + 1;
+      AppState.mathAnswer = num1 + num2;
+
+      document.getElementById('math-problem').textContent = `${num1} + ${num2} = ?`;
+
+      const keypadEl = document.getElementById('math-keypad');
+      keypadEl.innerHTML = '';
+
+      const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+      keys.forEach(k => {
+        const keyBtn = document.createElement('button');
+        keyBtn.className = 'pin-key tactile';
+        keyBtn.textContent = k;
+        keyBtn.onclick = () => {
+          if (k === AppState.mathAnswer) {
+            playSound('success');
+            isParentUnlocked = true;
+            closeParentGate();
+            switchTab('ortu');
+          } else {
+            playSound('wrong');
+            keyBtn.style.background = '#FFD9D6';
+            setTimeout(() => keyBtn.style.background = '', 300);
+          }
+        };
+        keypadEl.appendChild(keyBtn);
+      });
+
+      document.getElementById('parent-modal').classList.add('show');
+    }
+
+    function closeParentGate() {
+      document.getElementById('parent-modal').classList.remove('show');
+    }
+
+    function renderOrtuScreen() {
+      document.getElementById('input-child-name').value = AppState.childName;
+      updateProgressWidgets();
+
+      document.getElementById('toggle-narasi').classList.toggle('on', AppState.settings.narasi);
+      document.getElementById('toggle-repeat').classList.toggle('on', AppState.settings.repeat);
+      document.getElementById('toggle-sfx').classList.toggle('on', AppState.settings.sfx);
+    }
+
+    function saveChildNameDirectly() {
+      const input = document.getElementById('input-child-name');
+      const val = input.value.trim();
+      if (val) {
+        playSound('tap');
+        AppState.childName = val;
+        saveState();
+        document.getElementById('home-greeting').textContent = `Halo, ${val}! 👋`;
+
+        const toast = document.getElementById('name-save-toast');
+        toast.style.display = 'block';
+        setTimeout(() => {
+          toast.style.display = 'none';
+        }, 2500);
+      }
+    }
+
+    function toggleSetting(key) {
+      playSound('tap');
+      AppState.settings[key] = !AppState.settings[key];
+      saveState();
+      renderOrtuScreen();
+    }
+
+    /* UPGRADED MODAL RESET DATA BELAJAR (TACTILE & BEAUTIFUL) */
+    function openResetModal() {
+      playSound('tap');
+      document.getElementById('modal-reset-data').classList.add('show');
+    }
+
+    function closeResetModal() {
+      playSound('tap');
+      document.getElementById('modal-reset-data').classList.remove('show');
+    }
+
+    function confirmResetProgress() {
+      closeResetModal();
+      AppState.learnedNumbers.clear();
+      AppState.learnedLetters.clear();
+      AppState.learnedHijaiyah.clear();
+      AppState.currentNumber = 1;
+      AppState.currentLetterIndex = 0;
+      AppState.currentHijaiyahIndex = 0;
+      AppState.stars = 0;
+      saveState();
+      updateProgressWidgets();
+      playSound('fanfare');
+
+      const toast = document.getElementById('name-save-toast');
+      if (toast) {
+        toast.textContent = '🔄 Data belajar berhasil direset ke 0%! ✨';
+        toast.style.display = 'block';
+        setTimeout(() => {
+          toast.style.display = 'none';
+          toast.textContent = '✅ Nama panggilan berhasil disimpan!';
+        }, 2800);
+      }
+    }
+
+    /* ==========================================================================
+       PROGRESS WIDGETS CALCULATION (PURE 0% ON FRESH/RESET)
+       ========================================================================== */
+    function updateProgressWidgets() {
+      const pAngka = Math.min(Math.round((AppState.learnedNumbers.size / 100) * 100), 100);
+      const pHuruf = Math.min(Math.round((AppState.learnedLetters.size / 26) * 100), 100);
+      const pHijaiyah = Math.min(Math.round((AppState.learnedHijaiyah.size / 29) * 100), 100);
+
+      // Home Screen Strip
+      const elNumVal = document.getElementById('prog-val-angka');
+      const elNumBar = document.getElementById('prog-bar-angka');
+      if (elNumVal && elNumBar) {
+        elNumVal.textContent = pAngka + '%';
+        elNumBar.style.width = pAngka + '%';
+      }
+
+      const elLetVal = document.getElementById('prog-val-huruf');
+      const elLetBar = document.getElementById('prog-bar-huruf');
+      if (elLetVal && elLetBar) {
+        elLetVal.textContent = pHuruf + '%';
+        elLetBar.style.width = pHuruf + '%';
+      }
+
+      const elHijVal = document.getElementById('prog-val-hijaiyah');
+      const elHijBar = document.getElementById('prog-bar-hijaiyah');
+      if (elHijVal && elHijBar) {
+        elHijVal.textContent = pHijaiyah + '%';
+        elHijBar.style.width = pHijaiyah + '%';
+      }
+
+      // Parent Screen
+      const pStatNum = document.getElementById('parent-stat-angka');
+      const pBarNum = document.getElementById('parent-bar-angka');
+      if (pStatNum && pBarNum) {
+        pStatNum.textContent = pAngka + '%';
+        pBarNum.style.width = pAngka + '%';
+      }
+
+      const pStatLet = document.getElementById('parent-stat-huruf');
+      const pBarLet = document.getElementById('parent-bar-huruf');
+      if (pStatLet && pBarLet) {
+        pStatLet.textContent = pHuruf + '%';
+        pBarLet.style.width = pHuruf + '%';
+      }
+
+      const pStatHij = document.getElementById('parent-stat-hijaiyah');
+      const pBarHij = document.getElementById('parent-bar-hijaiyah');
+      if (pStatHij && pBarHij) {
+        pStatHij.textContent = pHijaiyah + '%';
+        pBarHij.style.width = pHijaiyah + '%';
+      }
+
+      const homeGreet = document.getElementById('home-greeting');
+      if (homeGreet) homeGreet.textContent = `Halo, ${AppState.childName}! 👋`;
+
+      const starScoreEl = document.getElementById('star-score');
+      if (starScoreEl) starScoreEl.textContent = AppState.stars;
+    }
+
+    /* ==========================================================================
+       CONFETTI CELEBRATION
+       ========================================================================== */
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+
+      const particles = [];
+      const colors = ['#E8534A', '#FFC93C', '#2E86D6', '#3F9A55', '#FF70A6'];
+
+      for (let i = 0; i < 55; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          r: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 9,
+          vy: (Math.random() - 1) * 10,
+          gravity: 0.28,
+          alpha: 1
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.alpha -= 0.015;
+
+          if (p.alpha > 0) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        });
+
+        if (alive) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    /* ==========================================================================
+       UTILITIES & VIEW TOGGLE
+       ========================================================================== */
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function toggleViewMode() {
+      document.body.classList.toggle('device-mode');
+      document.body.classList.toggle('fullscreen-mode');
+    }
+
+    function dismissSplash() {
+      const splash = document.getElementById('splash-screen');
+      if (splash && !splash.classList.contains('hidden')) {
+        splash.classList.add('hidden');
+        setTimeout(() => {
+          splash.style.display = 'none';
+        }, 550);
+      }
+    }
+
+    // Initialize on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
+      updateProgressWidgets();
+      renderBelajarScreen();
+
+      // Smooth Splash Screen Dismissal after 2.2s or on tap
+      setTimeout(dismissSplash, 2200);
+
+      // Play soft entrance chime
+      setTimeout(() => {
+        playSound('star');
+      }, 350);
+
+      // Unregister any stale Service Worker and purge legacy caches
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(registrations => {
+          for (const reg of registrations) {
+            reg.unregister();
+          }
+        }).catch(() => {});
+      }
+      if ('caches' in window) {
+        caches.keys().then(keys => {
+          for (const key of keys) {
+            caches.delete(key);
+          }
+        }).catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
